@@ -197,6 +197,6 @@ And that's a wrap on the basic logic gates! Starting from a single piece of reds
 *(Note: If you're wondering about **XNOR**, just slap another NOT gate onto the end of XOR, you already know the drill by now haha.)*
 
 ### What's Next?
-Combinational logic is fun, but right now these circuits have the memory of a goldfish: flip the lever off, and the output is gone. In the next part, we'll finally give our redstone some memory by building **Latches and Flip-Flops**.
+Next up we will talk about an activity that we have all subconsciously learned to do but never truly understand it, that is **Counting and Number Systems**.
 
 See you in the next doc!
