@@ -72,8 +72,6 @@ To represent the AND gate, use the following distinct shape:
 
 <img width="117" height="65" alt="and gate shape" src="https://github.com/user-attachments/assets/4ac12435-231d-4c8a-8b0a-6f8485ea32e5" />
 
-If the gate has more than 2 inputs then you have to draw in the same number of lines on the left side.
-
 Truth table:
 
 | A | B | A AND B |
@@ -82,3 +80,36 @@ Truth table:
 | 0 | 1 | 0 |
 | 1 | 0 | 0 |
 | 1 | 1 | 1 |
+
+### 01.4. OR gate
+
+<img width="1115" height="664" alt="or gate" src="https://github.com/user-attachments/assets/baba33ce-d609-495f-81e2-1603fb879d93" />
+
+This is the third and the final of the three "pillars" of logic gates and also needs 2+ inputs.
+
+This gate can be seen as lenient because at least one of the inputs has to have the value True for the gate to return True.
+
+The build for this gate is much simpler compared to its friend AND gate :) since hooking up 2 levers with the same redstone flow of the lamp is enough.
+
+The repeaters are used to prevent the lamp under the lever being activated by the other lever, so repeaters function like diodes, they restrict redstone flow to only one way, but they can also used to amplify the redstone current. We will cover that in a different topic, hopefully :)
+
+To represent the OR gate, use the following distinct shape:
+
+<img width="117" height="57" alt="or gate shape" src="https://github.com/user-attachments/assets/af86104d-bfea-46bf-8b3e-d79340e2364f" />
+
+Truth table:
+
+| A | B | A OR B |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 1 |
+
+The three gates NOT, AND, OR are considered the "pillars" of logic gates because literally every logic gate that you can imagine of can be made with these three gates, but for now we don't go too far yet, because the name of this doc is "Basic Logic Gates" :)
+
+So let's get to see the hybrids!
+
+### 01.5. NAND gate
+
+<img width="1738" height="799" alt="nand gate" src="https://github.com/user-attachments/assets/5efd525f-658d-433f-8614-7814bed628e1" />
