@@ -20,15 +20,34 @@ I also made video captures of the logic gates in action inside Minecraft, which 
 
 This would be, in my opinion, the most straightforward way to represent the buffer gate, or basically no gate at all, the input value is the output value.
 
-To represent the buffer gate, use the following distinct shape:
-<img width="115" height="66" alt="buffer gate shape" src="https://github.com/user-attachments/assets/828f844d-f703-459c-9e8e-62e0c9b63495" />
+This also is the first of the two common single-input gates, meaning it only requires 1 input.
 
+To represent the buffer gate, use the following distinct shape:
+
+<img width="115" height="66" alt="buffer gate shape" src="https://github.com/user-attachments/assets/828f844d-f703-459c-9e8e-62e0c9b63495" />
 
 Truth table:
 
-| A | Q |
+| A | A |
 |---|---|
 | 0 | 0 |
 | 1 | 1 |
 
 ### 01.2. NOT gate
+
+<img width="674" height="294" alt="not gate" src="https://github.com/user-attachments/assets/6eaf7b71-346f-4053-8ee4-20f03f4290c9" />
+
+This is the second of the two common single-input gates, it is also referred to as the inverter, because it inverts the value of the input.
+
+The build for the NOT gate is possible thanks to a property of redstone torches inside Minecraft (non-players would be super confused from this), namely a redstone torch switches off because the block attached to it is powered.
+
+<img width="715" height="708" alt="torch on" src="https://github.com/user-attachments/assets/435ca01e-9c2f-4fe6-9d20-fe7e05f3b190" /><img width="704" height="670" alt="torch off" src="https://github.com/user-attachments/assets/70f5e6cb-ad18-4d4d-956d-6be6fdfe09c4" />
+
+Thanks to this property, logic gates and clocks and even data storage are possible inside the game.
+
+Truth table:
+
+| A | NOT A |
+|---|---|
+| 0 | 1 |
+| 1 | 0 |
