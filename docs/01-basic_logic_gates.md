@@ -64,8 +64,24 @@ This is the second of the three "pillars" of logic gates, it however needs two o
 
 Only when all inputs have the value True (or 1) does the output have the value True, else the output would be False.
 
-In the Minecraft build of the gate, as we know from the redstone torch's property, the two levers power their iron blocks, and these 2 blocks switch on and off the two redstone torches on top, which power the redstone dust in the middle. The middle redstone dust only needs one lit redstone torch to light up. So only when both torches are off or both levers are switched on, the redstone dust is switched off, which won't power the iron block right under it, which keeps the middle redstone torch lit, therefore powering the lamp.
+How it works:
+- Input inversion: Each lever turns the redstone torch above its iron block OFF when switched ON.
+- Shared bus: Both torches feed the redstone dust in the middle—just one lit torch keeps it powered.
+- Output inversion: Powered middle dust turns the output torch OFF. Therefore, the lamp only turns ON when both levers are ON (De Morgan's law: $\overline{\overline{A} + \overline{B}} = A \cdot B$). ( De Morgan's laws will be covered in a different .md file, don't worry :) )
 
 That is the mechanism of the AND gate inside Minecraft. There is probably an uncountable number of ways to implement it but I believe this is the best way.
 
 To represent the AND gate, use the following distinct shape:
+
+<img width="117" height="65" alt="and gate shape" src="https://github.com/user-attachments/assets/4ac12435-231d-4c8a-8b0a-6f8485ea32e5" />
+
+If the gate has more than 2 inputs then you have to draw in the same number of lines on the left side.
+
+Truth table:
+
+| A | B | A AND B |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 1 |
