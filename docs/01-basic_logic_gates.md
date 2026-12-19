@@ -91,7 +91,7 @@ This gate can be seen as lenient because at least one of the inputs has to have 
 
 The build for this gate is much simpler compared to its friend AND gate :) since hooking up 2 levers with the same redstone flow of the lamp is enough.
 
-The repeaters are used to prevent the lamp under the lever being activated by the other lever, so repeaters function like diodes, they restrict redstone flow to only one way, but they can also used to amplify the redstone current. We will cover that in a different topic, hopefully :)
+I used the repeaters to prevent the lamp under the lever being activated by the other lever, and I just used them for all multiple-input gates for the uniformity. Repeaters can function like diodes, they restrict redstone flow to only one way, but they can also used to amplify the redstone current. We will cover that in a different topic, hopefully :)
 
 To represent the OR gate, use the following distinct shape:
 
@@ -113,3 +113,77 @@ So let's get to see the hybrids!
 ### 01.5. NAND gate
 
 <img width="1738" height="799" alt="nand gate" src="https://github.com/user-attachments/assets/5efd525f-658d-433f-8614-7814bed628e1" />
+
+<img width="606" height="408" alt="nand meme" src="https://github.com/user-attachments/assets/c05b19d1-ae87-42c2-86ff-8e54ed5f52d8" />
+
+Yes this is the best way to explain how the NAND gate works, nothing more nothing less :)
+
+To build it, I hooked up a NOT gate right after an AND gate and TAH-DAH :)
+
+To represent the NAND gate, use the following distinct shape:
+
+<img width="117" height="57" alt="nand gate shape" src="https://github.com/user-attachments/assets/f96a8ef2-be28-403c-9374-b0339438a6ce" />
+
+Truth table:
+
+| A | B | A NAND B |
+|---|---|---|
+| 0 | 0 | 1 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+The truth table amplified the fact that NAND gate is just getting the output from the AND gate and running it through the NOT gate.
+
+### 01.6. NOR gate
+
+<img width="1406" height="585" alt="nor gate" src="https://github.com/user-attachments/assets/fe7a2269-7b78-4723-a7fe-77ded5012f14" />
+
+<img width="569" height="534" alt="nor meme" src="https://github.com/user-attachments/assets/cce50b32-ce34-4d01-ac7d-bfd369e94956" />
+
+NOT gate is living a double life at this point :)
+
+And to build it, I also hooked up a NOT gate right after an OR gate, literally the same approach as the NAND gate.
+
+To represent the NOR gate, use the following distinct shape:
+
+<img width="119" height="57" alt="nor gate shape" src="https://github.com/user-attachments/assets/6b22f921-9cab-42e6-92f7-2abc182dbb43" />
+
+Truth table:
+
+| A | B | A NOR B |
+|---|---|---|
+| 0 | 0 | 1 |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 0 |
+
+### 01.7. XOR gate
+
+<img width="1235" height="783" alt="xor gate" src="https://github.com/user-attachments/assets/8bb830c0-ce8e-448a-b7d7-7371c4fa6db9" />
+
+This is the final basic logic gate that we will be talking about in this doc.
+
+The XOR (exclusive OR) gate in the built case gives out the value True ONLY when 1 input has the value True.
+
+The XOR gate can actually have more than 2 inputs, in which it will function as an "odd parity checker", namely it will output True if there is an odd number of inputs have the value True.
+
+The Minecraft build of the XOR gate is quite confusing and I actually built it from DakotaCraft, they also built basic gates and created YouTube Shorts of the builds. Link to their channel: https://www.youtube.com/@DakotaCraft
+
+How it works:
+- Both OFF (0, 0): Both input blocks are unpowered, so their torches stay ON. They power the center dust (turning the center torch OFF) and power both upper branches, keeping both output torches—and the lamp—OFF.
+- Only one ON (1, 0 or 0, 1): The active lever turns its side torches OFF, depowering that upper branch so its output torch turns ON. Meanwhile, the inactive side keeps the center dust powered (center torch stays OFF), so the lamp turns ON.
+- Both ON (1, 1): Both side torches turn OFF, which depowers the center dust. This lets the center torch turn ON, powering both upper branches at once and turning the lamp OFF again.
+
+To represent the XOR gate, use the following distinct shape:
+
+<img width="117" height="55" alt="xor gate shape" src="https://github.com/user-attachments/assets/c8bb9295-afa5-4244-ac23-2884191b4fa2" />
+
+Truth table:
+
+| A | B | A XOR B |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
