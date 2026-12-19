@@ -15,9 +15,12 @@ And to see the outcome of the logical operation of the gate I will use lamps, an
 ### 01.1. Buffer gate aka no logic gate
 
 <img width="262" height="635" alt="no logic gate" src="https://github.com/user-attachments/assets/b585652d-c58c-4e53-8eb8-33fc91342215" />
+
 This would be, in my opinion, the most straightforward way to represent the buffer gate, or basically no gate at all, the input value is the output value.
 
 Truth table:
+
 | A | Q |
+|---|---|
 | 0 | 0 |
 | 1 | 1 |
