@@ -64,10 +64,7 @@ This is the second of the three "pillars" of logic gates, it however needs two o
 
 Only when all inputs have the value True (or 1) does the output have the value True, else the output would be False.
 
-How it works:
-- Input inversion: Each lever turns the redstone torch above its iron block OFF when switched ON.
-- Shared bus: Both torches feed the redstone dust in the middle—just one lit torch keeps it powered.
-- Output inversion: Powered middle dust turns the output torch OFF. Therefore, the lamp only turns ON when both levers are ON (De Morgan's law: $\overline{\overline{A} + \overline{B}} = A \cdot B$). ( De Morgan's laws will be covered in a different .md file, don't worry :) )
+Each lever inverts the redstone torch on top of its iron block, and both torches feed into the middle redstone dust. As long as either lever is OFF, at least one torch stays lit, which powers the middle dust and keeps the output torch (and lamp) OFF. Only when both levers are ON do both input torches turn off—depowering the middle dust and allowing the output torch to light up the lamp.
 
 That is the mechanism of the AND gate inside Minecraft. There is probably an uncountable number of ways to implement it but I believe this is the best way.
 
