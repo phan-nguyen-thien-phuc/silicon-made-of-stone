@@ -187,3 +187,16 @@ Truth table:
 | 0 | 1 | 1 |
 | 1 | 0 | 1 |
 | 1 | 1 | 0 |
+
+---
+
+## Wrapping Up
+
+And that's a wrap on the basic logic gates! Starting from a single piece of redstone dust acting as a buffer, we now have the three pillars (**NOT**, **AND**, **OR**), their inverted hybrids (**NAND**, **NOR**), and the classic **XOR** gate, plus a healthy amount of redstone torch inversion logic along the way.
+
+*(Note: If you're wondering about **XNOR**, just slap another NOT gate onto the end of XOR, you already know the drill by now haha.)*
+
+### What's Next?
+Combinational logic is fun, but right now these circuits have the memory of a goldfish: flip the lever off, and the output is gone. In the next part, we'll finally give our redstone some memory by building **Latches and Flip-Flops**.
+
+See you in the next doc!
