@@ -41,7 +41,7 @@ This is the second of the two common single-input gates and also first of the th
 
 The build for the NOT gate is possible thanks to a property of redstone torches inside Minecraft (non-players would be super confused from this), namely a redstone torch switches off because the block attached to it is powered.
 
-<img width="1457" height="708" alt="torch on torch off" src="https://github.com/user-attachments/assets/91ad40b7-5317-4c78-ab72-499d161130bb" />
+<img width="728" height="354" alt="torch on torch off" src="https://github.com/user-attachments/assets/91ad40b7-5317-4c78-ab72-499d161130bb" />
 
 Thanks to this property, logic gates and clocks and even data storage are possible inside the game. However, it won't work on the non-conductive blocks (glass, slabs, stairs, fences, walls, hoppers...) as the attached block, I used iron blocks in the gate so it worked.
 
