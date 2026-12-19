@@ -12,11 +12,17 @@ In Minecraft, I will use levers to represent binary units since they can either 
 
 And to see the outcome of the logical operation of the gate I will use lamps, and lamp on will represent 1, lamp off will represent 0.
 
+I also made video captures of the logic gates in action inside Minecraft, which will provide you visual feedback on their functionalities
+
 ### 01.1. Buffer gate aka no logic gate
 
-<img width="262" height="635" alt="no logic gate" src="https://github.com/user-attachments/assets/b585652d-c58c-4e53-8eb8-33fc91342215" />
+<img width="635" height="262" alt="no logic gate" src="https://github.com/user-attachments/assets/9b9bf48e-15df-4f05-a5ce-2ef1dc41c774" />
 
 This would be, in my opinion, the most straightforward way to represent the buffer gate, or basically no gate at all, the input value is the output value.
+
+To represent the buffer gate, use the following distinct shape:
+<img width="115" height="66" alt="buffer gate shape" src="https://github.com/user-attachments/assets/828f844d-f703-459c-9e8e-62e0c9b63495" />
+
 
 Truth table:
 
@@ -24,3 +30,5 @@ Truth table:
 |---|---|
 | 0 | 0 |
 | 1 | 1 |
+
+### 01.2. NOT gate
