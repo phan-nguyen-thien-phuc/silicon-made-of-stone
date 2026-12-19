@@ -1,0 +1,71 @@
+# 01. Basic Logic Gates
+
+It can be confusing for seasoned learners that we begin learning Computer Architecture with logic gates, but please trust me because it won't go wrong :)
+
+This first part is a bit more about Boolean algebra rather than computers, but is a great way to get the hang of the computer architecture.
+
+According to Wikipedia, a logic gate is a device that performs a Boolean function, a logical operation performed on one or more binary inputs that produces a single binary output.
+
+Basically, they are gates that things can go through, and the things going through are binary units consisting of 1s and 0s, which accordingly may represent the values True and False, hence the word "logic".
+
+In Minecraft, I will use levers and lamps right beneath to represent binary units since they can either be fully on (1) or fully off (0).
+
+And to see the outcome of the logical operation of the gate I will use lamps, and lamp on will represent 1, lamp off will represent 0.
+
+I also made video captures of the logic gates in action inside Minecraft, which will provide you visual feedback on their functionalities
+
+### 01.1. Buffer gate aka no logic gate
+
+<img width="1559" height="347" alt="no logic gate" src="https://github.com/user-attachments/assets/9be2fc96-5364-4ca0-b8df-38f56d2c7832" />
+
+This would be, in my opinion, the most straightforward way to represent the buffer gate, or basically no gate at all, the input value is the output value.
+
+This also is the first of the two common single-input gates, meaning it only requires 1 input.
+
+To represent the buffer gate ( if you even want to do so :) ), use the following distinct shape:
+
+<img width="115" height="66" alt="buffer gate shape" src="https://github.com/user-attachments/assets/828f844d-f703-459c-9e8e-62e0c9b63495" />
+
+Truth table:
+
+| A | A |
+|---|---|
+| 0 | 0 |
+| 1 | 1 |
+
+### 01.2. NOT gate
+
+<img width="1311" height="285" alt="not gate" src="https://github.com/user-attachments/assets/8513c53c-7537-4069-a75b-1fe5a4050b34" />
+
+This is the second of the two common single-input gates and also first of the three "pillars" of logic gates, it is also referred to as the inverter, because it inverts the value of the input.
+
+The build for the NOT gate is possible thanks to a property of redstone torches inside Minecraft (non-players would be super confused from this), namely a redstone torch switches off because the block attached to it is powered.
+
+<img width="1457" height="708" alt="torch on torch off" src="https://github.com/user-attachments/assets/91ad40b7-5317-4c78-ab72-499d161130bb" />
+
+Thanks to this property, logic gates and clocks and even data storage are possible inside the game. However, it won't work on the non-conductive blocks (glass, slabs, stairs, fences, walls, hoppers...) as the attached block, I used iron blocks in the gate so it worked.
+
+To represent the NOT gate, use the following distinct shape:
+
+<img width="112" height="62" alt="not gate shape" src="https://github.com/user-attachments/assets/4ef4c204-08cc-4a59-87cc-5ff20e679a02" />
+
+Truth table:
+
+| A | NOT A |
+|---|---|
+| 0 | 1 |
+| 1 | 0 |
+
+### 01.3. AND gate
+
+<img width="1249" height="690" alt="and gate" src="https://github.com/user-attachments/assets/b6a49406-fee8-483e-b414-563bf295b5fd" />
+
+This is the second of the three "pillars" of logic gates, it however needs two or more inputs.
+
+Only when all inputs have the value True (or 1) does the output have the value True, else the output would be False.
+
+In the Minecraft build of the gate, as we know from the redstone torch's property, the two levers power their iron blocks, and these 2 blocks switch on and off the two redstone torches on top, which power the redstone dust in the middle. The middle redstone dust only needs one lit redstone torch to light up. So only when both torches are off or both levers are switched on, the redstone dust is switched off, which won't power the iron block right under it, which keeps the middle redstone torch lit, therefore powering the lamp.
+
+That is the mechanism of the AND gate inside Minecraft. There is probably an uncountable number of ways to implement it but I believe this is the best way.
+
+To represent the AND gate, use the following distinct shape:
