@@ -30,7 +30,7 @@ Let's see its behavior through its truth table, maybe we can get some clearance:
 | 0 | 1 | Reset mode | 0 | 1 |
 | 1 | 1 | Both pressed at once, **invalid** | invalid | invalid |
 
-<img width="250" height="142" alt="image" src="https://github.com/user-attachments/assets/1590045c-c9a1-4c94-8c5e-3dc6223f883e" />
+<img width="250" height="142" alt="hold up" src="https://github.com/user-attachments/assets/1590045c-c9a1-4c94-8c5e-3dc6223f883e" />
 
 Hold up, hold up. What do you mean ***invalid***?
 
@@ -56,10 +56,30 @@ And in this case, the Set lever is at OFF and the Reset lever is at ON (S = 0, R
 
 <img width="928" height="570" alt="s0r0 after s1r0" src="https://github.com/user-attachments/assets/4c3fe397-45c2-48c3-9507-7537988af237" />
 
-This here is the case right after when S = 1 and R = 0, and I switch S to 0, making S = 0 and R = 0. And as you can see, it remembers the previous state. Which would make the following case also S = 0 and R = 0 but its previous state is S = 0 and R = 1.
+This here is the case right after when S = 1 and R = 0, and I switch S to 0, making S = 0 and R = 0. And as you can see, it remembers the previous state. ***Keyword: remember*** Which would make the following case also S = 0 and R = 0 but its previous state is S = 0 and R = 1.
 
 <img width="921" height="568" alt="s0r0 after s0r1" src="https://github.com/user-attachments/assets/440edcb3-51f9-4a1f-9ede-2f82a0ff4b0b" />
 
 Okay we have taken a fair number of steps back :) So now...
 
-<img width="540" height="363" alt="image" src="https://github.com/user-attachments/assets/2db64b74-49fe-49a5-9c3d-113f35aeb307" />
+<img width="540" height="363" alt="elephant meme" src="https://github.com/user-attachments/assets/2db64b74-49fe-49a5-9c3d-113f35aeb307" />
+
+So let's see what will happen when we switch both S and R to 1:
+
+<img width="822" height="499" alt="s1r1" src="https://github.com/user-attachments/assets/8fd71d58-9081-4787-988d-8ccf2dd2c117" />
+
+So Q and Q' are just switched off. What is the bad thing about it?
+
+Remember how I ***emphasized*** that Q and Q' are ***always*** the opposite of each other? That is actually a *big chonky MUST* because the apostrophe on the Q by definition means opposite in all cases. But here Q = 0 and Q' = 0, so the important rule is broken.
+
+At the core of the mechanism, a NOR gate will output a 1 only when all (in this case, both) of its inputs are 0, so when S and R are both at 1, their according NOR gates output 0, switching the Q and Q' lamps off.
+
+The thing making the S = 1 R = 1 case invalid is when S and R are switched to 0 **at the same time**. Here they shut each other off and on again, making the redstone torches flicker off and on too much and burn out. Let's see it in action.
+
+<img width="500" height="281" alt="2026-12-2023-55-18-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/ca7c74cb-e79c-4ec1-82c6-f447743ecf1d" />
+
+Here in the GIF ( sorry for the jitteriness since embedding an MP4 here is not allowed :( ), it is evident that after I swapped out the 2 levers with redstone dusts and a single uniform lever, and switching it on and then off to mimic the "switching off at the same time" action, the redstone torches and lamps pulse like a disco party :)
+
+The pulsing is because I used repeaters to amplify the redstone current since the criss-cross applesauce paths of the redstone dusts exceeds 15, which would also explain the slight delay when switching on either S or R after the S = 0 R = 0 state if you implement this EXACT build of the SR-latch, and to exit that pulsing loop you have to break away one redstone dust in the loop and it will simply stop. Without the repeaters, mening when the redstone reaches by itself, there would be no delay, resulting in a torch burnout.
+
+That was a crazy ride with the simplest latch :) I hope that you survived through the first obstacle of this doc because more awaits!
