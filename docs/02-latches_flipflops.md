@@ -38,18 +38,12 @@ Yes it is confusing, but let's back up a few steps first to find the problem.
 
 The SR-Latch can be built with either 2 NAND gates or 2 NOR gates that listen to the others' output. I would recommend using the NOR gates because we are working in Minecraft and NOR gates are simpler to build, in my opinion :)
 
-         ┌───────┐
-R ───────┤       │
-         │  NOR  ├──────┬─────────── Q
-     ┌───┤       │      │
-     │   └───────┘      │
-     │                  │
-     └───────┐  ┌───────┘
-              ╲╱   (feedback wires cross)
-              ╱╲
-     ┌───────┘  └───────┐
-     │   ┌───────┐      │
-     └───┤       │      │
-         │  NOR  ├──────┴─────────── Q'
- S ──────┤       │
-         └───────┘
+```mermaid
+flowchart LR
+    R([R]) --> N1[NOR]
+    S([S]) --> N2[NOR]
+    N1 --> Q([Q])
+    N2 --> Qn([Q'])
+    N1 -- feedback --> N2
+    N2 -- feedback --> N1
+```
