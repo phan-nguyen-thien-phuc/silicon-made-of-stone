@@ -19,7 +19,7 @@ This latch is known to be the simplest latch of all, but don't take my word for 
 
 In the "SR", S means Set and R means Reset, and they will be the inputs of our SR-Latch.
 
-Its output will be Q (Q is like a universal letter in digital circuits used as the output, so we may see it quite regularly going on) and Q' (pronounced either "Q bar" when written with an overhead line, or "Q prime" when written with an apostrophe). Q and Q' are *always* the opposite of each other, so when Q = 1 (aka True) then it must be Q' = 0 (aka False) and vice versa.
+Its output will be Q (Q is like a universal letter in digital circuits used as the output, so we may see it quite regularly going on) and Q' (pronounced either "Q bar" when written with an overhead line, or "Q prime" when written with an apostrophe). Q and Q' are ***always*** the opposite of each other, so when Q = 1 (aka True) then it must be Q' = 0 (aka False) and vice versa.
 
 Let's see its behavior through its truth table, maybe we can get some clearance:
 
@@ -38,20 +38,24 @@ Yes it is confusing, but let's back up a few steps first to find the problem.
 
 The SR-Latch can be built with either 2 NAND gates or 2 NOR gates that listen to the others' output. I would recommend using the NOR gates because we are working in Minecraft and NOR gates are simpler to build, in my opinion :)
 
-```
-         ┌───────┐
-R ───────┤       │
-         │  NOR  ├──────┬─────────── Q
-     ┌───┤       │      │
-     │   └───────┘      │
-     │                  │
-     └───────┐  ┌───────┘
-              ╲╱        (feedback wires cross, not intersect)
-              ╱╲
-     ┌───────┘  └───────┐
-     │   ┌───────┐      │
-     └───┤       │      │
-         │  NOR  ├──────┴─────────── Q'
- S ──────┤       │
-         └───────┘
-```
+<img width="310" height="232" alt="image" src="https://github.com/user-attachments/assets/f2f25976-a8da-45f9-a3ad-6568dc4f0d10" />
+
+*(Please note: At the point where the 2 red lines seem to intersect, they actually cross over/under each other)*
+
+At this point, implementing it straight into Minecraft is not really a problem anymore, as we have already covered the NOR gates and even roasted the NOT gate twice in a row in the last doc :)
+
+Let's see my implementation inside Minecraft and also its states too.
+
+<img width="921" height="570" alt="set on" src="https://github.com/user-attachments/assets/03e91f7f-e23e-4a91-ae5b-33d08a201d34" />
+
+Okay here is my implementation. As you can see, the bottom lever aka Set is switched ON while the top lever aka Reset is switched OFF (S = 1, R = 0). In this case, lamp Q is switched ON (Q = 1) and lamp Q' is OFF (Q' = 0).
+
+<img width="920" height="570" alt="reset on" src="https://github.com/user-attachments/assets/ab1dd119-0a49-4c4f-817d-82692e864393" />
+
+And in this case, the Set lever is at OFF and the Reset lever is at ON (S = 0, R = 1), switching lamp Q off and lamp Q' on (Q = 0, Q' = 1).
+
+<img width="928" height="570" alt="s0r0 after s1r0" src="https://github.com/user-attachments/assets/4c3fe397-45c2-48c3-9507-7537988af237" />
+
+This here is the case right after when S = 1 and R = 0, and I switch S to 0, making S = 0 and R = 0. And as you can see, it remembers the previous state. Which would make the following case also S = 0 and R = 0 but its previous state is S = 0 and R = 1.
+
+<img width="921" height="568" alt="s0r0 after s0r1" src="https://github.com/user-attachments/assets/440edcb3-51f9-4a1f-9ede-2f82a0ff4b0b" />
