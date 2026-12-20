@@ -1,6 +1,6 @@
 # 02. Latches and Flip-Flops (Giving Redstone a Memory)
 
-In the first doc, we built the basic logic gates. They were great, except for one tiny problem: **they have the memory of a goldfish.** Flip the input levers off, and the output immediately vanishes. That kind of circuitry is called **combinational logic**—the output *only* depends on the current inputs.
+In the first doc, we built the basic logic gates. They were great, except for one tiny problem: **they have the memory of a goldfish.** Flip the input levers off, and the output immediately vanishes. That kind of circuitry is called **combinational logic** - the output *only* depends on the current inputs.
 
 To build anything resembling a real computer (registers, counters, RAM), we need **sequential logic**. The secret ingredient is surprisingly simple: **feedback**. Instead of signals just flowing straight from left to right, we loop the output *back* into the input. That tiny loop allows a circuit to trap a 1 or a 0 and hold onto it, even after we stop touching the levers.
 
