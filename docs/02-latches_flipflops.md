@@ -56,7 +56,7 @@ And in this case, the Set lever is at OFF and the Reset lever is at ON (S = 0, R
 
 <img width="928" height="570" alt="s0r0 after s1r0" src="https://github.com/user-attachments/assets/4c3fe397-45c2-48c3-9507-7537988af237" />
 
-This here is the case right after when S = 1 and R = 0, and I switch S to 0, making S = 0 and R = 0. And as you can see, it remembers the previous state. ***Keyword: remember*** Which would make the following case also S = 0 and R = 0 but its previous state is S = 0 and R = 1.
+This here is the case right after when S = 1 and R = 0, and I switch S to 0, making S = 0 and R = 0. And as you can see, it remembers the previous state. ***Keyword: remember***. Which would make the following case also S = 0 and R = 0 but its previous state is S = 0 and R = 1.
 
 <img width="921" height="568" alt="s0r0 after s0r1" src="https://github.com/user-attachments/assets/440edcb3-51f9-4a1f-9ede-2f82a0ff4b0b" />
 
