@@ -82,4 +82,30 @@ Here in the GIF ( sorry for the jitteriness since embedding an MP4 here is not a
 
 The pulsing is because I used repeaters to amplify the redstone current since the criss-cross applesauce paths of the redstone dusts exceeds 15, which would also explain the slight delay when switching on either S or R after the S = 0 R = 0 state if you implement this EXACT build of the SR-latch, and to exit that pulsing loop you have to break away one redstone dust in the loop and it will simply stop. Without the repeaters, mening when the redstone reaches by itself, there would be no delay, resulting in a torch burnout.
 
+The real problem IRL is that when that happens, it can't decide whether to switch Q or Q' on, making the output unpredictable and unreliable.
+
 That was a crazy ride with the simplest latch :) I hope that you survived through the first obstacle of this doc because more awaits!
+
+### 02.2. Gated SR-Latch
+
+*I have actually written this entire section so well but then had some problems making the whole thing deleted so I am kinda rewriting this in agony and despair >:( but now it is the chance for me to fine-tune the section.*
+
+Since we fought through the SR-Latch already, this - I assure you - will not be a problem :)
+
+In the gated SR-Latch, there will be a gate (duh), more often referred to as enable or clock, represented by the letter E. When E = 0, the gate is closed and the latch ignores S and R completely. And when E = 1, the gate opens and the latch works like normal.
+
+With this logic in mind, let's pull up the truth table:
+
+| E | S | R | *Bonus: What happens* | Q | Q' |
+|---|---|---|---|---|---|
+| 0 | X | X | SR inputs are ignored, **it remembers** | stays the same | stays the same |
+| 1 | 0 | 0 | Nothing is switched, **it remembers** | stays the same | stays the same |
+| 1 | 1 | 0 | Set mode | 1 | 0 |
+| 1 | 0 | 1 | Reset mode | 0 | 1 |
+| 1 | 1 | 1 | Both pressed at once, **invalid** | invalid | invalid |
+
+( X means "doesn't matter", aka there can either be 1 or 0, not at the same time though :) )
+
+To implement this, we can call our friend AND gate to the game and stick 2 of it on to the plain SR-Latch, like so:
+
+<img width="420" height="260" alt="image" src="https://github.com/user-attachments/assets/1f2e932f-47c9-40a7-8c66-626cc42ee163" />
