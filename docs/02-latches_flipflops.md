@@ -134,7 +134,32 @@ So why is this even necessary? In the plain SR-Latch, any change in S or R will 
 
 ### 02.3. D-Latch
 
-The D-Latch can be seen as the upgrade of the gated SR-Latch because it fixes the annoyance of needing two switches by turning them to one :)
+The D-Latch can be seen as the upgrade of the gated SR-Latch.
 - D (Data) is the only switch you need, being "the data you want to store".
 - E (Enable) is still the gate.
 
+The mechanism behind this bad boi is that when E = 1 the gate is open and the output Q can simply copy the input D, and when E = 0 then the output Q *freezes* at whatever state it was at, no matter how D changes.
+
+Therefore we have the D-Latch's truth table:
+
+| E | D | *What happens* | Q | Q' |
+|---|---|---|---|---|
+| 0 | X | gate is closed, **it remembers** | stays the same | stays the same |
+| 1 | 0 | *copies value 0 from D* | 0 | 1 |
+| 1 | 1 | *copies value 1 from D* | 1 | 0 |
+
+Wait... The upgrade went so hard that the invalid case got yeeted into Tobey's Spiderman's universe !?!? (get the reference? haha)
+
+Jokes aside, yes. The D-Latch manages to avoid the invalid case by establishing the relationships between the input D and the S and R inputs from the gated SR-Latch as such: S = D, R = NOT D.
+
+This approach takes advantage of the core idea that S and R must carry different values, totally avoiding the S = 1 R = 1 case that we mentioned earlier in the first section but it also avoids the S = 0 R = 0 case aka the *remember* case. This however, wouldn't be a problem anymore as switching E to 0 recreates the S = 0 R = 0 case.
+
+So let's get creative in Minecraft since we know how to build it already! But first, for the non-gamer nerds:
+
+<img width="452" height="257" alt="image" src="https://github.com/user-attachments/assets/a168ebf1-9ee9-47e5-9a54-f076715c82e9" />
+
+Now we see my implementation in Minecraft:
+
+<img width="1116" height="528" alt="image" src="https://github.com/user-attachments/assets/56777c93-2001-4d53-94d1-e3473ac616ab" />
+
+Here I once again reused the gated SR-Latch from before, hooked up D and NOT D to the two AND gates of S and R accordingly, and also made two long lines of redstone to see the output better without too much moving and flying :)
