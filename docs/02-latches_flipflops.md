@@ -44,7 +44,7 @@ Let's see my implementation inside Minecraft and also its states too.
 
 Okay here is my implementation. As you can see, the bottom lever aka Set is switched ON while the top lever aka Reset is switched OFF (S = 1, R = 0). In this case, lamp Q is switched ON (Q = 1) and lamp Q' is OFF (Q' = 0).
 
-<img width="920" height="570" alt="reset on" src="https://github.com/user-attachments/assets/ab1dd119-0a49-4c4f-817D 82692e864393" />
+<img width="903" height="569" alt="image" src="https://github.com/user-attachments/assets/09a732b2-e447-40d8-b82c-d0d87c5abb33" />
 
 And in this case, the Set lever is at OFF and the Reset lever is at ON (S = 0, R = 1), switching lamp Q off and lamp Q' on (Q = 0, Q' = 1).
 
