@@ -209,3 +209,13 @@ Source: https://www.build-electronic-circuits.com/wp-content/uploads/2022/11/Dfl
 And so here is the final build!
 
 <img width="1649" height="330" alt="image" src="https://github.com/user-attachments/assets/465dcaad-c667-4fcf-b1d7-92ec2da97cf8" />
+
+That is definitely confusing at first glance, so now we see it in action:
+
+<img width="450" height="233" alt="2026-12-2123-26-57-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/028bbea2-d0d7-4032-be38-16cc1f2fb1d7" />
+
+Super sorry because it looked like I recorded with a mashed potato. Anyways, the left lever is D, right lever is CLK, and the left lamp afar is Q, right lamp afar is Q'.
+
+As you can see, when initially D = 0 CLK = 0 Q = 0 Q' = 1, I flipped D to 1 without flipping CLK to 1 yet and the outputs remained, but when I flip CLK to 1 the output became Q = 1 Q' = 0. After that, flipping the D lever as much as possible doesn't change the output, only when the CLK is switched off and then switched back on does the output possibly change right at the moment CLK is switched back on.
+
+My build has a lot of delays because it is a long build both lengthwise and timewise :) so redstone power runs out fairly easily, forcing me to use repeaters which cause the delays.
