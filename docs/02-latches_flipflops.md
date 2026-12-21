@@ -54,13 +54,11 @@ This here is the case right after when S = 1 and R = 0, and I switch S to 0, mak
 
 <img width="921" height="568" alt="s0r0 after s0r1" src="https://github.com/user-attachments/assets/440edcb3-51f9-4a1f-9ede-2f82a0ff4b0b" />
 
-Okay we have taken a fair number of steps back :) So now...
-
-<img width="540" height="363" alt="elephant meme" src="https://github.com/user-attachments/assets/2db64b74-49fe-49a5-9c3D 113f35aeb307" />
+Okay we have taken a fair number of steps back :) So now let's address the elephant in the room!
 
 So let's see what will happen when we switch both S and R to 1:
 
-<img width="822" height="499" alt="s1r1" src="https://github.com/user-attachments/assets/8fd71d58-9081-4787-988D 8ccf2dd2c117" />
+<img width="904" height="569" alt="image" src="https://github.com/user-attachments/assets/4fa2106b-4ab5-4570-a430-22f86706f25a" />
 
 So Q and Q' are just switched off. What is the bad thing about it?
 
