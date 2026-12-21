@@ -32,7 +32,7 @@ Yes it is confusing, but let's back up a few steps first to find the problem.
 
 The SR Latch can be built with either 2 NAND gates or 2 NOR gates that listen to the others' output. I would recommend using the NOR gates because we are working in Minecraft and NOR gates are simpler to build, in my opinion :)
 
-<img width="310" height="232" alt="image" src="https://github.com/user-attachments/assets/f2f25976-a8da-45f9-a3aD 6568dc4f0d10" />
+<img width="257" height="214" alt="image" src="https://github.com/user-attachments/assets/b60d7ca1-e63e-4f7e-b4db-b407c0b460a1" />
 
 *(Please note: At the point where the 2 red lines seem to intersect, they actually cross over/under each other)*
 
