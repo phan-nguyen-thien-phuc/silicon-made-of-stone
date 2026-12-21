@@ -109,3 +109,21 @@ With this logic in mind, let's pull up the truth table:
 To implement this, we can call our friend AND gate to the game and stick 2 of it on to the plain SR-Latch, like so:
 
 <img width="420" height="260" alt="image" src="https://github.com/user-attachments/assets/1f2e932f-47c9-40a7-8c66-626cc42ee163" />
+
+When E = 0 the latch sees S2 and R2 are both 0 and it just remembers, but when E = 1 the AND gates pass the S and R values straight to S2 and R2 and into the latch. But why does it work?
+
+Let's pull up the AND gate, but this time we hook up the AND gate with a known value (0 and 1) and an unknown input:
+- 0 AND A = 0
+- 1 AND A = A
+
+The AND gate requires all inputs to be 1 to output 1. So in the first instance we already established it to be 0, therefore it can just simply output 0 because it cannot output 1 from the known 0. But in the second instance, it can't simply output a 1 because it needs to know the value of A.
+- If A = 0, 1 AND A = 1 AND 0 = 0
+- If A = 1, 1 AND A = 1 AND 1 = 1
+
+The output happens to be the exact value A inputs, therefore *passed straight through*. Let's see it in action in Minecraft!!
+
+<img width="972" height="405" alt="image" src="https://github.com/user-attachments/assets/5c091484-c894-4f8c-884e-6fd2288635fb" />
+
+<img width="450" height="232" alt="2026-12-2112-11-42-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/e623ebb5-624a-4d7c-aa1a-3afe5dab84cf" />
+
+I actually reused the SR-Latch from last section and plugged in 2 AND gates at R and S, simple as that :)
