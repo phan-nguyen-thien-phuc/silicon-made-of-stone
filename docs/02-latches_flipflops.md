@@ -126,4 +126,15 @@ The output happens to be the exact value A inputs, therefore *passed straight th
 
 <img width="450" height="232" alt="2026-12-2112-11-42-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/e623ebb5-624a-4d7c-aa1a-3afe5dab84cf" />
 
+*(Please have some patience for the GIF though hihi)*
+
 I actually reused the SR-Latch from last section and plugged in 2 AND gates at R and S, simple as that :)
+
+So why is this even necessary? In the plain SR-Latch, any change in S or R will change the memory right away, IRL just a slight wiggle in signal can make this happen. With the gate, changes are only allowed when the gate is opened. This can be seen as the ancestor of clocked circuits, where a bunch of latches are updated thanks to a signal act as an E gate, and E can open and close cyclically, hence the name "clock". It is also the stepping stone of the D-Latch, which we will talk about right now :)
+
+### 02.3. D-Latch
+
+The D-Latch can be seen as the upgrade of the gated SR-Latch because it fixes the annoyance of needing two switches by turning them to one :)
+- D (Data) is the only switch you need, being "the data you want to store".
+- E (Enable) is still the gate.
+
