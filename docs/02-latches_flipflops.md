@@ -162,4 +162,21 @@ Now we see my implementation in Minecraft:
 
 <img width="1116" height="528" alt="image" src="https://github.com/user-attachments/assets/56777c93-2001-4d53-94d1-e3473ac616ab" />
 
-Here I once again reused the gated SR-Latch from before, hooked up D and NOT D to the two AND gates of S and R accordingly, and also made two long lines of redstone to see the output better without too much moving and flying :)
+Here I once again reused the gated SR-Latch from before, hooked up D and NOT D to the two AND gates of S and R accordingly, and also made two long lines of redstone to see the output better without too much moving and flying :) Let's see it in action through the GIF since GitHub doesn't allow MP4 embeddings :)
+
+<img width="450" height="233" alt="2026-12-2120-41-46-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/45540362-a5ad-4a86-95cb-77b3e161c3dc" />
+
+In the demo, you can see a massive delay of the Q and Q' lamps after I switch the D lever when E is enabled. That is actually because I used repeaters to amplify the redstone along the long redstone dust paths because of the 15-block limit. IRL the changes happen immediately with very subtle or zero delay. That's also why the D-Latch is also referred to as the transparent latch because the output Q transparently copies *exactly* the data input D when the gate is open, but I doubt that anyone calls it the transparent latch outside professors and instructors and courses and textbooks :)
+
+The D-Latch we talked about is the high-level-activated D-Latch, meaning Q copies D when E = 1. The low-level-activated D-Latch also certainly exists as therefore Q copies D when E = 0. To implement this you can just plug in a NOT gate at E before the two AND gates, you know the drill by now!
+
+### 02.4. Gated D-Latch
+
+This feels more or less like a late April Fool's joke but is a great way to learn the fact that it is not always the case that the meaning changes when you plug in another word because the gated D-Latch is... the D-latch :)
+
+The word "gated" is redundant for the D-Latch because it basically represents the input E aka the gate, which is a crucial element making up the D-Latch. The "gated" part is already inside the D-Latch. If there is anyone who still says "Gated D-Latch", it is because they want to emphasize that the D-Latch derives from the gated SR-Latch.
+
+However, a D-Latch without the gate is not a D-Latch anymore, because by then Q would just be blatantly copying D nonstop, in which it is just an overengineered piece of copper wire. So when people say D-Latch, they 100% mean the one with the Enable gate.
+
+Now let's move on to the brother from other parents of the D-Latch, but hold on, if you have been reading along and building in Minecraft nonstop to this point, I insist doing a lap around your room or - even better - to the kitchen and grabbing some water!
+
