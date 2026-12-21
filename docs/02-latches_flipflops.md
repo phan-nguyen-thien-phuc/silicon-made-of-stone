@@ -11,13 +11,13 @@ Before we start wiring things up (and probably losing our minds over timing issu
 * **Flip-Flop (Edge-triggered):** Only updates its state at the exact *moment* the clock signal switches (e.g., from OFF to ON - called the **rising edge**). This prevents chaos and keeps multi-step circuits in sync.
 
 #### Note to Self
-Honestly, coming from textbook theory, seeing all the different latch and flip-flop types wired up in 3D space looks way more confusing than it did on paper. So in this doc, we won't try to build every single exotic variation - just the core building blocks that actually matter for computer architecture: the **SR-Latch**, the **D-Latch**, and the **D-Flip-Flop** (plus maybe a **T-Flip-Flop** if my brain survives).
+Honestly, coming from textbook theory, seeing all the different latch and flip-flop types wired up in 3D space looks way more confusing than it did on paper. So in this doc, we won't try to build every single exotic variation - just the core building blocks that actually matter for computer architecture: the **SR Latch**, the **D Latch**, and the **D Flip-Flop** (plus maybe a **T Flip-Flop** if my brain survives).
 
-### 02.1. SR-Latch
+### 02.1. SR Latch
 
 This latch is known to be the simplest latch of all, but don't take my word for it as I didn't say it :)
 
-In the "SR", S means Set and R means Reset, and they will be the inputs of our SR-Latch.
+In the "SR", S means Set and R means Reset, and they will be the inputs of our SR Latch.
 
 Its output will be Q (Q is like a universal letter in digital circuits used as the output, so we may see it quite regularly going on) and Q' (pronounced either "Q bar" when written with an overhead line, or "Q prime" when written with an apostrophe). Q and Q' are ***always*** the opposite of each other, so when Q = 1 (aka True) then it must be Q' = 0 (aka False) and vice versa.
 
@@ -36,9 +36,9 @@ Hold up, hold up. What do you mean ***invalid***?
 
 Yes it is confusing, but let's back up a few steps first to find the problem.
 
-The SR-Latch can be built with either 2 NAND gates or 2 NOR gates that listen to the others' output. I would recommend using the NOR gates because we are working in Minecraft and NOR gates are simpler to build, in my opinion :)
+The SR Latch can be built with either 2 NAND gates or 2 NOR gates that listen to the others' output. I would recommend using the NOR gates because we are working in Minecraft and NOR gates are simpler to build, in my opinion :)
 
-<img width="310" height="232" alt="image" src="https://github.com/user-attachments/assets/f2f25976-a8da-45f9-a3ad-6568dc4f0d10" />
+<img width="310" height="232" alt="image" src="https://github.com/user-attachments/assets/f2f25976-a8da-45f9-a3aD 6568dc4f0d10" />
 
 *(Please note: At the point where the 2 red lines seem to intersect, they actually cross over/under each other)*
 
@@ -50,7 +50,7 @@ Let's see my implementation inside Minecraft and also its states too.
 
 Okay here is my implementation. As you can see, the bottom lever aka Set is switched ON while the top lever aka Reset is switched OFF (S = 1, R = 0). In this case, lamp Q is switched ON (Q = 1) and lamp Q' is OFF (Q' = 0).
 
-<img width="920" height="570" alt="reset on" src="https://github.com/user-attachments/assets/ab1dd119-0a49-4c4f-817d-82692e864393" />
+<img width="920" height="570" alt="reset on" src="https://github.com/user-attachments/assets/ab1dd119-0a49-4c4f-817D 82692e864393" />
 
 And in this case, the Set lever is at OFF and the Reset lever is at ON (S = 0, R = 1), switching lamp Q off and lamp Q' on (Q = 0, Q' = 1).
 
@@ -62,11 +62,11 @@ This here is the case right after when S = 1 and R = 0, and I switch S to 0, mak
 
 Okay we have taken a fair number of steps back :) So now...
 
-<img width="540" height="363" alt="elephant meme" src="https://github.com/user-attachments/assets/2db64b74-49fe-49a5-9c3d-113f35aeb307" />
+<img width="540" height="363" alt="elephant meme" src="https://github.com/user-attachments/assets/2db64b74-49fe-49a5-9c3D 113f35aeb307" />
 
 So let's see what will happen when we switch both S and R to 1:
 
-<img width="822" height="499" alt="s1r1" src="https://github.com/user-attachments/assets/8fd71d58-9081-4787-988d-8ccf2dd2c117" />
+<img width="822" height="499" alt="s1r1" src="https://github.com/user-attachments/assets/8fd71d58-9081-4787-988D 8ccf2dd2c117" />
 
 So Q and Q' are just switched off. What is the bad thing about it?
 
@@ -80,19 +80,19 @@ The thing making the S = 1 R = 1 case invalid is when S and R are switched to 0 
 
 Here in the GIF ( sorry for the jitteriness since embedding an MP4 here is not allowed :( ), it is evident that after I swapped out the 2 levers with redstone dusts and a single uniform lever, and switching it on and then off to mimic the "switching off at the same time" action, the redstone torches and lamps pulse like a disco party :)
 
-The pulsing is because I used repeaters to amplify the redstone current since the criss-cross applesauce paths of the redstone dusts exceeds 15, which would also explain the slight delay when switching on either S or R after the S = 0 R = 0 state if you implement this EXACT build of the SR-latch, and to exit that pulsing loop you have to break away one redstone dust in the loop and it will simply stop. Without the repeaters, mening when the redstone reaches by itself, there would be no delay, resulting in a torch burnout.
+The pulsing is because I used repeaters to amplify the redstone current since the criss-cross applesauce paths of the redstone dusts exceeds 15, which would also explain the slight delay when switching on either S or R after the S = 0 R = 0 state if you implement this EXACT build of the SR latch, and to exit that pulsing loop you have to break away one redstone dust in the loop and it will simply stop. Without the repeaters, mening when the redstone reaches by itself, there would be no delay, resulting in a torch burnout.
 
 The real problem IRL is that when that happens, it can't decide whether to switch Q or Q' on, making the output unpredictable and unreliable.
 
 That was a crazy ride with the simplest latch :) I hope that you survived through the first obstacle of this doc because more awaits!
 
-### 02.2. Gated SR-Latch
+### 02.2. Gated SR Latch
 
 *I have actually written this entire section so well but then had some problems making the whole thing deleted so I am kinda rewriting this in agony and despair >:( but now it is the chance for me to fine-tune the section.*
 
-Since we fought through the SR-Latch already, this - I assure you - will not be a problem :)
+Since we fought through the SR Latch already, this - I assure you - will not be a problem :)
 
-In the gated SR-Latch, there will be a gate (duh), more often referred to as enable or clock, represented by the letter E. When E = 0, the gate is closed and the latch ignores S and R completely. And when E = 1, the gate opens and the latch works like normal.
+In the gated SR Latch, there will be a gate (duh), more often referred to as enable or clock, represented by the letter E. When E = 0, the gate is closed and the latch ignores S and R completely. And when E = 1, the gate opens and the latch works like normal.
 
 With this logic in mind, let's pull up the truth table:
 
@@ -106,7 +106,7 @@ With this logic in mind, let's pull up the truth table:
 
 ( X means "doesn't matter", aka there can either be 1 or 0, not at the same time though :) )
 
-To implement this, we can call our friend AND gate to the game and stick 2 of it on to the plain SR-Latch, like so:
+To implement this, we can call our friend AND gate to the game and stick 2 of it on to the plain SR Latch, like so:
 
 <img width="420" height="260" alt="image" src="https://github.com/user-attachments/assets/1f2e932f-47c9-40a7-8c66-626cc42ee163" />
 
@@ -128,19 +128,19 @@ The output happens to be the exact value A inputs, therefore *passed straight th
 
 *(Please have some patience for the GIF though hihi)*
 
-I actually reused the SR-Latch from last section and plugged in 2 AND gates at R and S, simple as that :)
+I actually reused the SR Latch from last section and plugged in 2 AND gates at R and S, simple as that :)
 
-So why is this even necessary? In the plain SR-Latch, any change in S or R will change the memory right away, IRL just a slight wiggle in signal can make this happen. With the gate, changes are only allowed when the gate is opened. This can be seen as the ancestor of clocked circuits, where a bunch of latches are updated thanks to a signal act as an E gate, and E can open and close cyclically, hence the name "clock". It is also the stepping stone of the D-Latch, which we will talk about right now :)
+So why is this even necessary? In the plain SR Latch, any change in S or R will change the memory right away, IRL just a slight wiggle in signal can make this happen. With the gate, changes are only allowed when the gate is opened. This can be seen as the ancestor of clocked circuits, where a bunch of latches are updated thanks to a signal act as an E gate, and E can open and close cyclically, hence the name "clock". It is also the stepping stone of the D Latch, which we will talk about right now :)
 
-### 02.3. D-Latch
+### 02.3. D Latch
 
-The D-Latch can be seen as the upgrade of the gated SR-Latch.
+The D Latch can be seen as the upgrade of the gated SR Latch.
 - D (Data) is the only switch you need, being "the data you want to store".
 - E (Enable) is still the gate.
 
 The mechanism behind this bad boi is that when E = 1 the gate is open and the output Q can simply copy the input D, and when E = 0 then the output Q *freezes* at whatever state it was at, no matter how D changes.
 
-Therefore we have the D-Latch's truth table:
+Therefore we have the D Latch's truth table:
 
 | E | D | *What happens* | Q | Q' |
 |---|---|---|---|---|
@@ -150,7 +150,7 @@ Therefore we have the D-Latch's truth table:
 
 Wait... The upgrade went so hard that the invalid case got yeeted into Tobey's Spiderman's universe !?!? (get the reference? haha)
 
-Jokes aside, yes. The D-Latch manages to avoid the invalid case by establishing the relationships between the input D and the S and R inputs from the gated SR-Latch as such: S = D, R = NOT D.
+Jokes aside, yes. The D Latch manages to avoid the invalid case by establishing the relationships between the input D and the S and R inputs from the gated SR Latch as such: S = D, R = NOT D.
 
 This approach takes advantage of the core idea that S and R must carry different values, totally avoiding the S = 1 R = 1 case that we mentioned earlier in the first section but it also avoids the S = 0 R = 0 case aka the *remember* case. This however, wouldn't be a problem anymore as switching E to 0 recreates the S = 0 R = 0 case.
 
@@ -162,21 +162,50 @@ Now we see my implementation in Minecraft:
 
 <img width="1116" height="528" alt="image" src="https://github.com/user-attachments/assets/56777c93-2001-4d53-94d1-e3473ac616ab" />
 
-Here I once again reused the gated SR-Latch from before, hooked up D and NOT D to the two AND gates of S and R accordingly, and also made two long lines of redstone to see the output better without too much moving and flying :) Let's see it in action through the GIF since GitHub doesn't allow MP4 embeddings :)
+Here I once again reused the gated SR Latch from before, hooked up D and NOT D to the two AND gates of S and R accordingly, and also made two long lines of redstone to see the output better without too much moving and flying :) Let's see it in action through the GIF since GitHub doesn't allow MP4 embeddings :)
 
-<img width="450" height="233" alt="2026-12-2120-41-46-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/45540362-a5ad-4a86-95cb-77b3e161c3dc" />
+<img width="450" height="233" alt="2026-12-2120-41-46-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/45540362-a5aD 4a86-95cb-77b3e161c3dc" />
 
-In the demo, you can see a massive delay of the Q and Q' lamps after I switch the D lever when E is enabled. That is actually because I used repeaters to amplify the redstone along the long redstone dust paths because of the 15-block limit. IRL the changes happen immediately with very subtle or zero delay. That's also why the D-Latch is also referred to as the transparent latch because the output Q transparently copies *exactly* the data input D when the gate is open, but I doubt that anyone calls it the transparent latch outside professors and instructors and courses and textbooks :)
+In the demo, you can see a massive delay of the Q and Q' lamps after I switch the D lever when E is enabled. That is actually because I used repeaters to amplify the redstone along the long redstone dust paths because of the 15-block limit. IRL the changes happen immediately with very subtle or zero delay. That's also why the D Latch is also referred to as the transparent latch because the output Q transparently copies *exactly* the data input D when the gate is open, but I doubt that anyone calls it the transparent latch outside professors and instructors and courses and textbooks :)
 
-The D-Latch we talked about is the high-level-activated D-Latch, meaning Q copies D when E = 1. The low-level-activated D-Latch also certainly exists as therefore Q copies D when E = 0. To implement this you can just plug in a NOT gate at E before the two AND gates, you know the drill by now!
+The D Latch we talked about is the high-level-activated D Latch, meaning Q copies D when E = 1. The low-level-activated D Latch also certainly exists as therefore Q copies D when E = 0. To implement this you can just plug in a NOT gate at E before the two AND gates, you know the drill by now!
 
-### 02.4. Gated D-Latch
+### 02.4. Gated D Latch
 
-This feels more or less like a late April Fool's joke but is a great way to learn the fact that it is not always the case that the meaning changes when you plug in another word because the gated D-Latch is... the D-latch :)
+This feels more or less like a late April Fool's joke but is a great way to learn the fact that it is not always the case that the meaning changes when you plug in another word because the gated D Latch is... the D latch :)
 
-The word "gated" is redundant for the D-Latch because it basically represents the input E aka the gate, which is a crucial element making up the D-Latch. The "gated" part is already inside the D-Latch. If there is anyone who still says "Gated D-Latch", it is because they want to emphasize that the D-Latch derives from the gated SR-Latch.
+<img width="607" height="682" alt="image" src="https://github.com/user-attachments/assets/aa10c8b3-9866-456a-ae83-5fb575186367" />
 
-However, a D-Latch without the gate is not a D-Latch anymore, because by then Q would just be blatantly copying D nonstop, in which it is just an overengineered piece of copper wire. So when people say D-Latch, they 100% mean the one with the Enable gate.
+The word "gated" is redundant for the D Latch because it basically represents the input E aka the gate, which is a crucial element making up the D Latch. The "gated" part is already inside the D Latch. If there is anyone who still says "Gated D Latch", it is because they want to emphasize that the D Latch derives from the gated SR Latch.
 
-Now let's move on to the brother from other parents of the D-Latch, but hold on, if you have been reading along and building in Minecraft nonstop to this point, I insist doing a lap around your room or - even better - to the kitchen and grabbing some water!
+However, a D Latch without the gate is not a D Latch anymore, because by then Q would just be blatantly copying D nonstop, in which it is just an overengineered piece of copper wire. So when people say D Latch, they 100% mean the one with the Enable gate.
 
+Now let's move on to the brother from other parents of the D Latch, but hold on, if you have been reading along and building in Minecraft nonstop to this point, I insist doing a lap around your room or - even better - to the kitchen and grabbing some water!
+
+Okay, on we go!
+
+### 02.5. D Flip-flop
+
+As we have previously learned that in the D Latch, the output Q exactly copies the data input D when the gate is open, and only freezes when the gate is closed. The D Latch kinda resembles the live stream camera, capturing every moment when the streamer hits stream and freezes when they hit pause. The D Flip-flop functions more like a camera that takes a photo right when you hit the shutter.
+- D (Data) still remains as the data input.
+- CLK (Clock) now replaces E.
+
+The output Q copies D only exactly at the instant when the CLK goes from 0 to 1 (often referred to as rising-edge), else Q just stays as it was, ignoring D fully.
+
+So with the mechanism of the D Flip-flop in mind, we can now craft up its truth table:
+
+| CLK | D | Q (next) | Q' |
+|---|---|---|---|
+| 0 -> 1 | 0 | 0 | 1 |
+| 0 -> 1 | 1 | 1 | 0 |
+| else | X | stays the same | stays the same |
+
+The D Flip-flop is by far the hardest and the most daunting to implement inside Minecraft because of its sheer complexity, or it is probably because I implemented the conventional master-slave D Flip-flop circuit which basically contains 2 D Latches inside it. To implement it from scratch (because I had to do so), I had to start with one SR Latch, then add in a gate to make it a gated SR Latch, then turn the S and R inputs into a single D input to get the D Latch, and repeat the same process, and then add in two NOT gates for the CLK's path. But that's not all because I had to tune the timing and delay of the redstone with repeaters to make everything work correctly. ***YES THAT WAS VERY DAUNTING BUT IT ACTUALLY WORKED!!*** So let me show you the logic diagram of the D Flip-Flop:
+
+<img width="622" height="202" alt="image" src="https://github.com/user-attachments/assets/568c19d0-c122-46ea-a278-73c12645b94f" />
+
+Source: https://www.build-electronic-circuits.com/wp-content/uploads/2022/11/Dflipflop-Master-Slave-edge-triggered-latches-768x257.webp
+
+And so here is the final build!
+
+<img width="1649" height="330" alt="image" src="https://github.com/user-attachments/assets/a9e0a1f4-4cba-4bb3-af48-47fe356f8e60" />
