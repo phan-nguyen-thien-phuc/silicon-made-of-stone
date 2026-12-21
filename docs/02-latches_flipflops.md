@@ -208,4 +208,4 @@ Source: https://www.build-electronic-circuits.com/wp-content/uploads/2022/11/Dfl
 
 And so here is the final build!
 
-<img width="1649" height="330" alt="image" src="https://github.com/user-attachments/assets/a9e0a1f4-4cba-4bb3-af48-47fe356f8e60" />
+<img width="1649" height="330" alt="image" src="https://github.com/user-attachments/assets/465dcaad-c667-4fcf-b1d7-92ec2da97cf8" />
