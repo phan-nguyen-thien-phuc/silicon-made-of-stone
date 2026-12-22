@@ -64,7 +64,7 @@ So Q and Q' are just switched off. What is the bad thing about it?
 
 Remember how I ***emphasized*** that Q and Q' are ***always*** the opposite of each other? That is actually a *big chonky MUST* because the apostrophe on the Q by definition means opposite in all cases. But here Q = 0 and Q' = 0, so the important rule is broken.
 
-At the core of the mechanism, a NOR gate will output a 1 only when all (in this case, both) of its inputs are 0, so when S and R are both at 1, their according NOR gates output 0, switching the Q and Q' lamps off.
+At the core of the logic, a NOR gate will output a 1 only when all (in this case, both) of its inputs are 0, so when S and R are both at 1, their according NOR gates output 0, switching the Q and Q' lamps off.
 
 The thing making the S = 1 R = 1 case invalid is when S and R are switched to 0 **at the same time**. Here they shut each other off and on again, making the redstone torches flicker off and on too much and burn out. Let's see it in action.
 
@@ -130,7 +130,7 @@ The D Latch can be seen as the upgrade of the gated SR Latch.
 - D (Data) is the only switch you need, being "the data you want to store".
 - E (Enable) is still the gate.
 
-The mechanism behind this bad boi is that when E = 1 the gate is open and the output Q can simply copy the input D, and when E = 0 then the output Q *freezes* at whatever state it was at, no matter how D changes.
+The logic behind this bad boi is that when E = 1 the gate is open and the output Q can simply copy the input D, and when E = 0 then the output Q *freezes* at whatever state it was at, no matter how D changes.
 
 Therefore we have the D Latch's truth table:
 
@@ -184,7 +184,7 @@ As we have previously learned that in the D Latch, the output Q exactly copies t
 
 The output Q copies D only exactly at the instant when the CLK goes from 0 to 1 (often referred to as rising-edge), else Q just stays as it was, ignoring D fully.
 
-So with the mechanism of the D Flip-flop in mind, we can now craft up its truth table:
+So with the logic of the D Flip-flop in mind, we can now craft up its truth table:
 
 | CLK | D | Q (next) | Q' |
 |---|---|---|---|
@@ -220,7 +220,7 @@ And now we move on to the last monster of the topic...
 
 ### 02.6. T Flip-flop
 
-Because we have covered the D Flip-flop already, building the T Flip-flop won't be a problem, but grasping its mechanism can be a bit confusing. So hang tight :)
+Because we have covered the D Flip-flop already, building the T Flip-flop won't be a problem, but grasping its logic can be a bit confusing. So hang tight :)
 
 Toggling (from the T in the name) means changing between 2 states. If the current state is 0 or OFF, toggling would switch the current state to 1 or ON, and vice versa.
 
@@ -228,4 +228,27 @@ The T Flip-flop would require 2 inputs:
 - T (Toggle) would decide if the next clock ticks do anything.
 - CLK remains, so changes still only happen at the rising edge.
 
-The mechanism behind the T Flip-flop is: if T is switched to ON then the rising-edge from the CLK **toggles** the output value Q, but if T is switched to OFF then the output Q remains the same.
+The logic behind the T Flip-flop is: if T is switched to ON then the rising edge from the CLK **toggles** the output value Q, but if T is switched to OFF then the output Q remains the same.
+
+Therefore with the logic in mind, we can craft up the truth table:
+
+| CLK | T | old Q | new Q | *What happens* |
+|---|---|---|---|---|
+| 0 -> 1 | 0 | Q | Q | T is OFF so the clock rises don't count |
+| 0 -> 1 | 1 | 0 | 1 | T is ON so the clock rises count |
+| 0 -> 1 | 1 | 1 | 0 | T is ON so the clock rises count |
+| else | X | Q | Q | No rising edge so no change |
+
+If you have been really following me through this doc then that's great, because if you just randomly want to start from right here then it would hit you like a brick because the build is really complex. But I would assume that you have successfully built the D Flip-flop, so the T Flip-flop is now just a walk in the park :)
+
+To implement it, you take the D Flip-flop and hook its output Q to an XOR gate with the input T, the gate's output will be the D that you will feed into the D Flip-flop. Therefore here is my final build!
+
+<img width="1920" height="535" alt="t flip-flop" src="https://github.com/user-attachments/assets/2b591f38-5bdd-4553-b6eb-813b81557647" />
+
+<img width="450" height="232" alt="2026-12-2220-25-36-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/27971679-b12e-4210-8674-50cbfdbca951" />
+
+Luckily this is recorded when it is night inside Minecraft so the output lamps are still visible :)
+
+In the GIF you can see the logic of the T Flip-flop in action. When T = 0 then any CLK switch doesn't change the state of the output Q, but when T = 1 then any rising edge of the CLK **toggles** Q.
+
+Similar to the D Flip-flop that we talked about, the T Flip-flop we just covered is the rising-edge-activated T Flip-flop, meaning that Q is toggled when T = 1 and CLK goes from 0 to 1. And there is also a falling-edge-activated T Flip-flop, you know the drill :)
