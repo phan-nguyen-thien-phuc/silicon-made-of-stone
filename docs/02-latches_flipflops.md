@@ -192,7 +192,7 @@ So with the mechanism of the D Flip-flop in mind, we can now craft up its truth 
 | 0 -> 1 | 1 | 1 | 0 |
 | else | X | stays the same | stays the same |
 
-The D Flip-flop is by far the hardest and the most daunting to implement inside Minecraft because of its sheer complexity, or it is probably because I implemented the conventional master-slave D Flip-flop circuit which basically contains 2 D Latches inside it. To implement it from scratch (because I had to do so), I had to start with one SR Latch, then add in a gate to make it a gated SR Latch, then turn the S and R inputs into a single D input to get the D Latch, and repeat the same process, and then add in two NOT gates for the CLK's path. But that's not all because I had to tune the timing and delay of the redstone with repeaters to make everything work correctly. ***YES THAT WAS VERY DAUNTING BUT IT ACTUALLY WORKED!!*** So let me show you the logic diagram of the D Flip-Flop:
+The D Flip-flop is by far the hardest and the most daunting to implement inside Minecraft because of its sheer complexity, or it is probably because I implemented the conventional master-slave ( yes I know it sounds so much like a fetish :) ) D Flip-flop circuit which basically contains 2 D Latches inside it. To implement it from scratch (because I had to do so), I had to start with one SR Latch, then add in a gate to make it a gated SR Latch, then turn the S and R inputs into a single D input to get the D Latch, and repeat the same process, and then add in two NOT gates for the CLK's path. But that's not all because I had to tune the timing and delay of the redstone with repeaters to make everything work correctly. ***YES THAT WAS VERY DAUNTING BUT IT ACTUALLY WORKED!!*** So let me show you the logic diagram of the D Flip-Flop:
 
 <img width="622" height="202" alt="image" src="https://github.com/user-attachments/assets/568c19d0-c122-46ea-a278-73c12645b94f" />
 
@@ -213,3 +213,9 @@ As you can see, when initially D = 0 CLK = 0 Q = 0 Q' = 1, I flipped D to 1 with
 My build has a lot of delays because it is a long build both lengthwise and timewise :) so redstone power runs out fairly easily, forcing me to use repeaters which cause the delays.
 
 The D Flip-flop we discussed is called a high-edge-activated D Flip-flop because the output Q only copies the input D's value at the edge where the CLK goes *up* from 0 to 1. There is also a low-edge-activated D Flip-flop, in which the output Q only copies the input D's value at the edge where the CLK goes *down* from 1 to 0.
+
+There will surely be a different way to build the D Flip-flop by using different logic gates, but I wouldn't go too far into them as we still have a lot of topics left to cover and I still need my sanity :)
+
+And now we move on to the last monster of the topic...
+
+### 02.6. T Flip-flop
