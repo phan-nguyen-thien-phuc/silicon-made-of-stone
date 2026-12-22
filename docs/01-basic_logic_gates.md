@@ -24,7 +24,7 @@ To represent the buffer gate, use the following distinct shape:
 
 <img width="115" height="66" alt="buffer gate shape" src="https://github.com/user-attachments/assets/828f844d-f703-459c-9e8e-62e0c9b63495" />
 
-The logic is simple, but the use case is very hard to grasp when just starting, so I recommend taking it easy first and therefore just use a straight line to represent a wire. I will hopefully cover it in a different topic :)
+The logic is simple, but the use case is very hard to grasp when just starting, so I recommend taking it easy first and therefore just use the "no gate" for now. I will hopefully cover the buffer gate again in a different topic :)
 
 Truth table:
 
