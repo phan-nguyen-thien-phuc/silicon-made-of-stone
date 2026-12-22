@@ -212,10 +212,20 @@ As you can see, when initially D = 0 CLK = 0 Q = 0 Q' = 1, I flipped D to 1 with
 
 My build has a lot of delays because it is a long build both lengthwise and timewise :) so redstone power runs out fairly easily, forcing me to use repeaters which cause the delays.
 
-The D Flip-flop we discussed is called a high-edge-activated D Flip-flop because the output Q only copies the input D's value at the edge where the CLK goes *up* from 0 to 1. There is also a low-edge-activated D Flip-flop, in which the output Q only copies the input D's value at the edge where the CLK goes *down* from 1 to 0.
+The D Flip-flop we discussed is called a rising-edge-activated D Flip-flop because the output Q only copies the input D's value at the edge where the CLK goes *up* from 0 to 1. There is also a falling-edge-activated D Flip-flop, in which the output Q only copies the input D's value at the edge where the CLK goes *down* from 1 to 0.
 
 There will surely be a different way to build the D Flip-flop by using different logic gates, but I wouldn't go too far into them as we still have a lot of topics left to cover and I still need my sanity :)
 
 And now we move on to the last monster of the topic...
 
 ### 02.6. T Flip-flop
+
+Because we have covered the D Flip-flop already, building the T Flip-flop won't be a problem, but grasping its mechanism can be a bit confusing. So hang tight :)
+
+Toggling (from the T in the name) means changing between 2 states. If the current state is 0 or OFF, toggling would switch the current state to 1 or ON, and vice versa.
+
+The T Flip-flop would require 2 inputs:
+- T (Toggle) would decide if the next clock ticks do anything.
+- CLK remains, so changes still only happen at the rising edge.
+
+The mechanism behind the T Flip-flop is: if T is switched to ON then the rising-edge from the CLK **toggles** the output value Q, but if T is switched to OFF then the output Q remains the same.
