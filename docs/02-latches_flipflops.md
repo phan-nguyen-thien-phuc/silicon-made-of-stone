@@ -156,7 +156,7 @@ Now we see my implementation in Minecraft:
 
 Here I once again reused the gated SR Latch from before, hooked up D and NOT D to the two AND gates of S and R accordingly, and also made two long lines of redstone to see the output better without too much moving and flying :) Let's see it in action through the GIF since GitHub doesn't allow MP4 embeddings :)
 
-<img width="450" height="233" alt="2026-12-2120-41-46-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/45540362-a5aD 4a86-95cb-77b3e161c3dc" />
+<img width="450" height="233" alt="2026-12-2120-41-46-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/e6642b19-b620-4865-89a0-9c3b302774cb" />
 
 In the demo, you can see a massive delay of the Q and Q' lamps after I switch the D lever when E is enabled. That is actually because I used repeaters to amplify the redstone along the long redstone dust paths because of the 15-block limit. IRL the changes happen immediately with very subtle or zero delay. That's also why the D Latch is also referred to as the transparent latch because the output Q transparently copies *exactly* the data input D when the gate is open, but I doubt that anyone calls it the transparent latch outside professors and instructors and courses and textbooks :)
 
