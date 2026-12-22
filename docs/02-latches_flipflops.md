@@ -260,6 +260,6 @@ Similar to the D Flip-flop that we talked about, the T Flip-flop we just covered
 And that's a wrap on memory! We went all the way from a raw **SR Latch** with its disco party pulsing to the **Gated SR Latch**, **D Latch**, the **Master-Slave D Flip-Flop**, and finally the **T Flip-Flop** - giving our redstone circuits actual state, gating, edge-triggered timing, and toggling.
 
 ### What's Next?
-After tuning repeater delays and feedback loops and agonizing rewriting, I suggest we all taking a little breather. Therefore, in **Doc 03**, we're taking a relaxing detour back to combinational logic: rebuilding the basic gates from Doc 01 using **only NAND gates** and **only NOR gates** (the so-called universal gates). Same Boolean algebra, way less timing chaos.
+After tuning repeater delays and feedback loops and agonizing rewriting, I suggest we all taking a little breather. Therefore, in **Doc 03**, we're taking a relaxing detour back to combinational logic by playing with the so-called universal gates with the help of Boolean Algebra, which we will also cover.
 
 See you in the next doc!
