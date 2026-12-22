@@ -252,3 +252,14 @@ Luckily this is recorded when it is night inside Minecraft so the output lamps a
 In the GIF you can see the logic of the T Flip-flop in action. When T = 0 then any CLK switch doesn't change the state of the output Q, but when T = 1 then any rising edge of the CLK **toggles** Q.
 
 Similar to the D Flip-flop that we talked about, the T Flip-flop we just covered is the rising-edge-activated T Flip-flop, meaning that Q is toggled when T = 1 and CLK goes from 0 to 1. And there is also a falling-edge-activated T Flip-flop, you know the drill :)
+
+---
+
+## Wrapping Up
+
+And that's a wrap on memory! We went all the way from a raw **SR Latch** with its disco party pulsing to the **Gated SR Latch**, **D Latch**, the **Master-Slave D Flip-Flop**, and finally the **T Flip-Flop** - giving our redstone circuits actual state, gating, edge-triggered timing, and toggling.
+
+### What's Next?
+After tuning repeater delays and feedback loops and agonizing rewriting, I suggest we all taking a little breather. Therefore, in **Doc 03**, we're taking a relaxing detour back to combinational logic: rebuilding the basic gates from Doc 01 using **only NAND gates** and **only NOR gates** (the so-called universal gates). Same Boolean algebra, way less timing chaos.
+
+See you in the next doc!
