@@ -14,17 +14,17 @@ And to see the outcome of the logical operation of the gate I will use lamps, an
 
 I also made video captures of the logic gates in action inside Minecraft, which will provide you visual feedback on their functionalities
 
-### 01.1. Buffer gate aka no logic gate
+### 01.1. Buffer gate or no logic gate
 
 <img width="1559" height="347" alt="no logic gate" src="https://github.com/user-attachments/assets/9be2fc96-5364-4ca0-b8df-38f56d2c7832" />
 
-This would be, in my opinion, the most straightforward way to represent the buffer gate, or basically no gate at all, the input value is the output value.
+This would be, in my opinion, the most straightforward way to represent the buffer gate, or the "no gate" gate, the input value is the output value.
 
-This also is the first of the two common single-input gates, meaning it only requires 1 input.
-
-To represent the buffer gate ( if you even want to do so :) ), use the following distinct shape:
+To represent the buffer gate, use the following distinct shape:
 
 <img width="115" height="66" alt="buffer gate shape" src="https://github.com/user-attachments/assets/828f844d-f703-459c-9e8e-62e0c9b63495" />
+
+The logic is simple, but the use case is very hard to grasp when just starting, so I recommend taking it easy first and therefore just use a straight line to represent a wire. I will hopefully cover it in a different topic :)
 
 Truth table:
 
