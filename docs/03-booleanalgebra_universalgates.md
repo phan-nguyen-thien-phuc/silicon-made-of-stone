@@ -41,7 +41,7 @@ Before we get into this topic's real business, let's head to Minecraft to rebuil
 
 <img width="627" height="557" alt="nand nor" src="https://github.com/user-attachments/assets/916daa55-1861-4633-ad21-edf5723e73db" />
 
-I also managed to optimize the build of the NAND gate in comparison to the first doc so that's pretty cool :) however for the NOR gate I solely believe it has reached its optimization already.
+I also managed to optimize the build of the NAND gate in comparison to the first doc (because the old NAND gate from doc 1 was basically an AND gate back-to-back with a NOT gate, but the AND gate build already contained a "NOT gate ish" redstone torch flip so they practically cancel each other out) so that's pretty cool :) However for the NOR gate I solely believe it has reached its optimization already.
 
 And if you have already forgotten the logic behind the two gates, here is the truth table:
 
@@ -68,7 +68,7 @@ And so we build the other gates:
 |---|---|---|---|
 | NOT | NAND(A, A) | ¬(A·A) = ¬A | 1 |
 | AND | NOT(NAND(A, B)) | ¬¬(A·B) = A·B | 2 |
-| OR | NAND(¬A, ¬B) | ¬(¬A·¬B) = ¬¬A+¬¬B = A+B | 3 |
+| OR | NAND(¬A, ¬B) | ¬(¬A·¬B) = A+B (De Morgan) | 3 |
 | NOR | NOT(OR(A, B)) | inverts the OR gate | 4 |
 
 The XOR gate and the XNOR gate are kind of beefy so I will cover it right after we see the others built with NAND gates in Minecraft! Oh almost forgot, of course I have to show the logic diagrams first for the theory nerdy brothers and sisters :)
@@ -84,8 +84,40 @@ To get A we use A (duh) and to get ¬B we can use NOT(B) or NAND(B, B), so accor
 Okay sorry I was a bit carried away, and to be honest that was a dumb way to implement the XOR gate with NAND gates as it uses too many NAND gates.
 
 The correct way to make the XOR gate is as such:
-- We make a temporary N1 = NAND(A, B)
+- We make N1 = NAND(A, B)
 - Then we make N2 = NAND(A, N1) and N3 = NAND(B, N1)
 - Finally we get Q = NAND(N2, N3)
 
-And that was 4 NAND gates, much better compared to the bazillion NAND gates above! And also the good thing is that to get the XNOR gate 
+And that was 4 NAND gates, much better compared to the bazillion NAND gates above! But why does it work?
+
+The truth table comes again for the rescue!
+
+| A | B | N1 = NAND(A, B) | N2 = NAND(A, N1) | N3 = NAND(B, N1) | Q = NAND(N2, N3) |
+|---|---|---|---|---|---|
+| 0 | 0 | 1 | 1 | 1 | 0 |
+| 0 | 1 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 1 | 1 | 0 |
+
+You know what they say, truth tables don't lie :)
+
+And for the XNOR gate we can just plug in a NOT gate made from a NAND gate right at the end to flip the output Q!
+
+<img width="827" height="221" alt="image" src="https://github.com/user-attachments/assets/331851e6-ebf9-429f-84e3-44167ef0d892" />
+
+<img width="745" height="669" alt="image" src="https://github.com/user-attachments/assets/41b3f9aa-976a-4c71-ae36-5dd05a16ffd2" />
+
+In real life, in almost every IC (integrated circuit) ever produced, there are only NAND gates in them and because it is universal, the IC can have every gate possible, so that's cool :)
+
+### 03.4. Everything from NOR
+
+Very similar to what we have already covered with the NAND gate, we have the other universal brother - the NOR gate:
+
+**NOR(A, B) = ¬(A+B)**
+
+| Gate | Build | *Why it works* | Number of NOR gates |
+|---|---|---|---|
+| NOT | NOR(A, A) | ¬(A+A) = ¬A | 1 |
+| OR | NOT(NOR(A, B)) | ¬¬(A+B) = A+B | 2 |
+| AND | NOR(¬A, ¬B) | ¬(¬A+¬B) = A·B (De Morgan) | 3 |
+| NAND | NOT(AND(A, B)) | inverts the AND gate | 4 |
