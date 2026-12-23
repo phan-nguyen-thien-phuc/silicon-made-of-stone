@@ -16,7 +16,7 @@ Remember the three pillars of logic gates aka the NOT, AND and OR gates? They ac
 |---|---|---|---|
 | NOT | negation | ¬A or A' | the value is flipped |
 | AND | Boolean multiplication | A·B | gives 1 only if both are 1 |
-| OR | Boolean addition | A+B | gives 1 if at lease one is 1 |
+| OR | Boolean addition | A+B | gives 1 if at least one is 1 |
 
 Now we come to a set of rules and they are weird words, but please keep in mind that it is better to know how the rule works without knowing its name than to know the rule's name without knowing how it works.
 
@@ -169,3 +169,14 @@ And as I already covered in the first doc, a redstone torch can be used for a NO
 *(The craziest difference in my opinion though is the optimal redstone torch count for an AND gate (3) and an OR gate (0).)*
 
 Therefore NOR gates "cost" less to implement in Minecraft, but I would leave this debate open because there is always room for fine-tuning and improvement!
+
+---
+
+## Wrapping Up
+
+And that's a wrap on Boolean algebra and universal gates! We used a bit of help from Boolean algebra's magic and our best friend De Morgan's laws into full **NAND-only** and **NOR-only** gates and not forgetting the 4-gate XOR/XNOR trick, and compared their real-world versus Minecraft "manufacturing costs" (where redstone torch inversion quietly favors NOR).
+
+### What's Next?
+Now that we have combinational logic, universal building blocks, and memory (latches & flip-flops) in the repo, it's time to bridge back to **numbers and arithmetic**, turning those gates into actual binary representations, adders, and small computation modules.
+
+See you in the next doc!
