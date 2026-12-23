@@ -166,6 +166,6 @@ However here we do every build in Minecraft so beside paying the price of buying
 
 And as I already covered in the first doc, a redstone torch can be used for a NOT gate by switching it on and off, so it is very natural to build a NOR gate by wiring every input to **one redstone torch**, as only one input being on is enough for the torch to switch itself off. But to build a NAND gate every input needs its own torch, and then to get the final output you just need to wire every torch output together to one output, so the wire is on if any torch is on, which is basically ¬A+¬B which is equal to ¬(A·B) according to De Morgan.
 
-The craziest difference in my opinion though is the optimal redstone torch count for an AND gate (3) and an OR gate (0).
+*(The craziest difference in my opinion though is the optimal redstone torch count for an AND gate (3) and an OR gate (0).)*
 
 Therefore NOR gates "cost" less to implement in Minecraft, but I would leave this debate open because there is always room for fine-tuning and improvement!
