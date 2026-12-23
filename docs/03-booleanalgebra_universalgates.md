@@ -111,7 +111,7 @@ In real life, in almost every IC (integrated circuit) ever produced, there are o
 
 ### 03.4. Everything from NOR
 
-Very similar to what we have already covered with the NAND gate, we have the other universal brother - the NOR gate:
+Since we already fought through everything from NAND, this part would be super easy!
 
 **NOR(A, B) = ¬(A+B)**
 
@@ -121,3 +121,4 @@ Very similar to what we have already covered with the NAND gate, we have the oth
 | OR | NOT(NOR(A, B)) | ¬¬(A+B) = A+B | 2 |
 | AND | NOR(¬A, ¬B) | ¬(¬A+¬B) = A·B (De Morgan) | 3 |
 | NAND | NOT(AND(A, B)) | inverts the AND gate | 4 |
+
