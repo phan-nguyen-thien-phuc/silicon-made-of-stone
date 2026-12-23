@@ -84,15 +84,15 @@ To get A we use A (duh) and to get ¬B we can use NOT(B) or NAND(B, B), so accor
 Okay sorry I was a bit carried away, and to be honest that was a dumb way to implement the XOR gate with NAND gates as it uses too many NAND gates.
 
 The correct way to make the XOR gate is as such:
-- We make N1 = NAND(A, B)
-- Then we make N2 = NAND(A, N1) and N3 = NAND(B, N1)
-- Finally we get Q = NAND(N2, N3)
+- N1 = NAND(A, B)
+- N2 = NAND(A, N1) and N3 = NAND(B, N1)
+- XOR = NAND(N2, N3)
 
 And that was 4 NAND gates, much better compared to the bazillion NAND gates above! But why does it work?
 
 The truth table comes again for the rescue!
 
-| A | B | N1 = NAND(A, B) | N2 = NAND(A, N1) | N3 = NAND(B, N1) | Q = NAND(N2, N3) |
+| A | B | N1 = NAND(A, B) | N2 = NAND(A, N1) | N3 = NAND(B, N1) | XOR = NAND(N2, N3) |
 |---|---|---|---|---|---|
 | 0 | 0 | 1 | 1 | 1 | 0 |
 | 0 | 1 | 1 | 1 | 0 | 1 |
@@ -101,7 +101,7 @@ The truth table comes again for the rescue!
 
 You know what they say, truth tables don't lie :)
 
-And for the XNOR gate we can just plug in a NOT gate made from a NAND gate right at the end to flip the output Q!
+And for the XNOR gate we can just plug in a NOT gate made from a NAND gate right at the end to flip the output Q, making that only 5 NAND gates!
 
 <img width="827" height="221" alt="image" src="https://github.com/user-attachments/assets/331851e6-ebf9-429f-84e3-44167ef0d892" />
 
@@ -122,3 +122,23 @@ Since we already fought through everything from NAND, this part would be super e
 | AND | NOR(¬A, ¬B) | ¬(¬A+¬B) = A·B (De Morgan) | 3 |
 | NAND | NOT(AND(A, B)) | inverts the AND gate | 4 |
 
+<img width="655" height="407" alt="image" src="https://github.com/user-attachments/assets/3f24f723-adaa-4b74-acfb-4e0d7974a5a1" />
+
+<img width="1035" height="602" alt="image" src="https://github.com/user-attachments/assets/888227a9-b3a3-43cf-a3d0-b15d86dd3e3b" />
+
+And of course the XOR and XNOR gates:
+- N1 = NOR(A, B)
+- N2 = NOR(A, N1) and N3 = NOR(B, N1)
+- XNOR = NOR(N2, N3)
+- XOR = NOT(XNOR)
+
+And of course I will still give you the truth table for clarification!
+
+| A | B | N1 = NOR(A, B) | N2 = NOR(A, N1) | N3 = NOR(B, N1) | XNOR = NOR(N2, N3) | XOR = NOT(XNOR) |
+|---|---|---|---|---|---|---|
+| 0 | 0 | 1 | 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 1 | 0 | 0 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 0 | 0 | 1 | 0 |
+
+Same old same old drill from here!
