@@ -142,3 +142,30 @@ And of course I will still give you the truth table for clarification!
 | 1 | 1 | 0 | 0 | 0 | 1 | 0 |
 
 Same old same old drill from here!
+
+<img width="797" height="215" alt="image" src="https://github.com/user-attachments/assets/cff7ccde-2eac-4d37-bce6-af91d16dbe6a" />
+
+<img width="668" height="787" alt="image" src="https://github.com/user-attachments/assets/fe26f281-1e39-4d6a-90da-43067fcc7727" />
+
+### 03.5. Pattern to remember
+
+At this point I am sure that you have been noticing the pattern sneaking in the two previous sections :)
+
+```
+NAND:  tie inputs → NOT      invert inputs → OR       invert output → AND
+NOR:   tie inputs → NOT      invert inputs → AND      invert output → OR
+```
+
+Also if you have been reading closely, you would realize the even closer relationship between the NAND and NOR gates as they are really duals of each other. All recipes of the NAND gate become of the NOR gate by just swapping AND with OR. So somehow you can cheese the second thing by knowing the first thing :)
+
+### 03.6. The costs in Minecraft
+
+The discovery that one can build almost any new logic gates or logic functions with just the two universal gates is truly great in my opinion, I was really fascinated by that! But the greatness kind of dies down when the chip goes from the drawing board into the real world as a product as there will be costs in manufacturing, which is a new and very important variable to be taken into consideration.
+
+However here we do every build in Minecraft so beside paying the price of buying Minecraft, you don't have to spend another Euro or Dollar or Vietnamese Đồng :) but there are still costs such as redstone management and build time.
+
+And as I already covered in the first doc, a redstone torch can be used for a NOT gate by switching it on and off, so it is very natural to build a NOR gate by wiring every input to **one redstone torch**, as only one input being on is enough for the torch to switch itself off. But to build a NAND gate every input needs its own torch, and then to get the final output you just need to wire every torch output together to one output, so the wire is on if any torch is on, which is basically ¬A+¬B which is equal to ¬(A·B) according to De Morgan.
+
+The craziest difference in my opinion though is the optimal redstone torch count for an AND gate (3) and an OR gate (0).
+
+Therefore NOR gates "cost" less to implement in Minecraft, but I would leave this debate open because there is always room for fine-tuning and improvement!
