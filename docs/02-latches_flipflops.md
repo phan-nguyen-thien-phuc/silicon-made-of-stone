@@ -194,9 +194,7 @@ So with the logic of the D Flip-flop in mind, we can now craft up its truth tabl
 
 The D Flip-flop is by far the hardest and the most daunting to implement inside Minecraft because of its sheer complexity, or it is probably because I implemented the conventional master-slave ( yes I know it sounds so much like a fetish :) ) D Flip-flop circuit which basically contains 2 D Latches inside it. To implement it from scratch (because I had to do so), I had to start with one SR Latch, then add in a gate to make it a gated SR Latch, then turn the S and R inputs into a single D input to get the D Latch, and repeat the same process, and then add in two NOT gates for the CLK's path. But that's not all because I had to tune the timing and delay of the redstone with repeaters to make everything work correctly. ***YES THAT WAS VERY DAUNTING BUT IT ACTUALLY WORKED!!*** So let me show you the logic diagram of the D Flip-Flop:
 
-<img width="622" height="202" alt="image" src="https://github.com/user-attachments/assets/568c19d0-c122-46ea-a278-73c12645b94f" />
-
-Source: https://www.build-electronic-circuits.com/wp-content/uploads/2022/11/Dflipflop-Master-Slave-edge-triggered-latches-768x257.webp
+<img width="712" height="265" alt="image" src="https://github.com/user-attachments/assets/3b60aa8c-eccf-432d-88b8-f3f37a8e6eee" />
 
 And so here is the final build!
 
