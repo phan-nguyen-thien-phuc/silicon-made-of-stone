@@ -1,10 +1,12 @@
-# 04. Number Systems and Binary Arithmetics
+# 04. Number Systems
 
 Welcome back to a fresh new doc! ( at least at the time I am writing it :) )
 
 Let me ask you a very simple question: How does counting work? We have all learned to count 1 2 3 4 5 6 7 8 9 10 and so on and so forth, but why do numbers work like that? And now we have different systems of it? And what about converting?
 
-Fear not, my friends, as we will walk through it together! So let's get into our first main topic of the doc!
+Fear not, my friends, as we will walk through it together! Heads up: We will only discuss about integers in this doc.
+
+So let's get into our first main topic of the doc!
 
 ### 04.1. Introduction to Number Systems
 
@@ -36,3 +38,52 @@ This section will be much shorter :) However there is no simple way to display e
 
 In this section because we deal with different number systems and they share the same numerals, we will add a subscript to every number, signaling the number system it is written in. For instance: 123<sub>10</sub>, 10101<sub>2</sub>, 357<sub>8</sub>, ABCD<sub>16</sub>...
 
+I still remember from primary school, in math class we learned about splitting a number into a sum of multiples of one and ten and hundred and so on. Until now I still cannot remember what it is called but it is basically like so: Take 123<sub>10</sub>:
+
+123 = 1×100 + 2×10 + 3×1
+
+And with a bit of exponentiation magic, we have: 123 = 1×10<sup>2</sup> + 2×10<sup>1</sup> + 3×10<sup>0</sup>
+
+See the pattern yet? From right to left, the digits multiply with an increasing exponent of 10, then the values are added together and you get... the same number :) In fact, what we did was converting base-10 to base-10!
+
+#### 04.2.1. Everything to Decimal
+
+So the method is like so: take a number in its number system, I will use the general case: base-n, then for every digit from right to left, multiply it with n<sup>m</sup> where m starts as 0 and increase by 1 for every digit we scoot over to the left. Add every value together we will get the value of the same number in the decimal system aka base-10. For example:
+
+10101<sub>2</sub> = 1×2<sup>4</sup> + 0×2<sup>3</sup> + 1×2<sup>2</sup> + 0×2<sup>1</sup> + 1×2<sup>0</sup> = 16 + 0 + 4 + 0 + 1 = 21<sub>10</sub>
+357<sub>8</sub> = 3×8<sup>2</sup> + 5×8<sup>1</sup> + 7×8<sup>0</sup> = 3×64 + 5×8 + 7 = 192 + 40 + 7 = 239<sub>10</sub>
+ABCD<sub>16</sub> = A×16<sup>3</sup> + B×16<sup>2</sup> + C×16<sup>1</sup> + D×16<sup>0</sup> = 10×4096 + 11×256 + 12×16 + 13 = 40960 + 2816 + 192 + 13 = 43981<sub>10</sub> (A<sub>16</sub> = 10<sub>10</sub>, B<sub>16</sub> = 11<sub>10</sub>, C<sub>16</sub> = 12<sub>10</sub>, D<sub>16</sub> = 13<sub>10</sub>)
+
+So that is the way to convert other systems to decimal. But how about from decimal to the others?
+
+#### 04.2.2. Decimal to Binary
+
+There are actually 2 ways to do this: repeated division and powers of 2.
+
+Repeated division: Divide the decimal number by 2 repeatedly until 1/2 = 0 (since you just get 0/2 = 0 if you keep on going, having a bunch of leading zeros), write down each remainder (0 or 1), and read the remainders from bottom to top.
+
+For example: Let's convert 26<sub>10</sub> to binary:
+- 26/2 = 13, **remainder 0**.
+- 13/2 = 6, **remainder 1**.
+- 6/2 = 3, **remainder 0**.
+- 3/2 = 1, **remainder 1**.
+- 1/2 = 0, **remainder 1**.
+
+Therefore 26<sub>10</sub> = 11010<sub>2</sub>. That was a breeze :) How about the other thing?
+
+Powers of 2: This is more like mental math and people usually convert in their minds with this method, even I do too :)
+
+The powers of 2 are: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024... So to convert from decimal to binary, list the powers of 2 from right to left, pick the ones that add up to your number and place "1" at that position, and place "0" at the other positions.
+
+For example: Let's convert 26<sub>10</sub> to binary:
+
+26 = 16 + 8 + 2
+So: 16, 8, 4, 2, 1 -> 1, 1, 0, 1, 0. Therefore 11010, 26<sub>10</sub> = 11010<sub>2</sub>.
+
+Both are great methods and you can use any you want!
+
+So there is actually no direct way to convert decimal straight to octal or hexadecimal because they are actually shorthands of the binary system.
+
+#### 04.2.3. Binary to Octal and to Hexadecimal (and the other way around)
+
+We have 2<sup>3</sup> = 8 and 2<sup>4</sup> = 16, so one octal digit is exactly 3 bits and one hexadecimal digit is exactly 4 bits (**bits** = **bi**nary uni**ts**).
