@@ -177,6 +177,6 @@ Therefore NOR gates "cost" less to implement in Minecraft, but I would leave thi
 And that's a wrap on Boolean algebra and universal gates! We used a bit of help from Boolean algebra's magic and our best friend De Morgan's laws into full **NAND-only** and **NOR-only** gates and not forgetting the 4-gate XOR/XNOR trick, and compared their real-world versus Minecraft "manufacturing costs" (where redstone torch inversion quietly favors NOR).
 
 ### What's Next?
-Now that we have combinational logic, universal building blocks, and memory (latches & flip-flops) in the repo, it's time to bridge back to **numbers and arithmetic**, turning those gates into actual binary representations, adders, and small computation modules.
+Now that we have combinational logic, universal building blocks, and memory (latches & flip-flops) in the repo, it's time to bridge back to **numbers and number systems**, just one more chill doc and then we get down to the cool stuff!
 
 See you in the next doc!
