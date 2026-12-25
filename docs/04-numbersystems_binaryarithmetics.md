@@ -32,4 +32,7 @@ So that was a behemoth of raw and maybe not really useful but doesn't-hurt-to-kn
 
 ### 04.2. Conversion between Number Systems
 
-This section will be much shorter :)
+This section will be much shorter :) However there is no simple way to display every number systems in Minecraft so there will still be very little Minecraft here but it is still important to learn!
+
+In this section because we deal with different number systems and they share the same numerals, we will add a subscript to every number, signaling the number system it is written in. For instance: 123<sub>10</sub>, 10101<sub>2</sub>, 357<sub>8</sub>, ABCD<sub>16</sub>...
+
