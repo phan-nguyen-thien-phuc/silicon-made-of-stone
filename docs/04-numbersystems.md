@@ -1,5 +1,7 @@
 # 04. Number Systems
 
+*(This doc will contain probably the least Minecraft in the entire project)*
+
 Welcome back to a fresh new doc! ( at least at the time I am writing it :) )
 
 Let me ask you a very simple question: How does counting work? We have all learned to count 1 2 3 4 5 6 7 8 9 10 and so on and so forth, but why do numbers work like that? And now we have different systems of it? And what about converting?
@@ -18,7 +20,7 @@ The lesser known (but are still very well known) number systems are octal aka ba
 
 Those are the most common and most widely used in daily life and technology, and if you are wondering whether you can make your own number system, absolutely! Heck, no one is holding you back! For example I want base-1 number system, well okay it has only 1 distinct digit: *0*. Or even base-36, having 36 distinct digits from *0* to *Z*!
 
-Soooo how does counting work? *(This part is pure theory and contains no Minecraft, so you can skip to the next important part right now if you want to)*
+Soooo how does counting work? *( this part is fully optional btw just saying :) )*
 
 *Please note that this is how **I** understand counting with numbers now after pondering by myself on it, also this is a very technical and mechanical way to visualize counting so it is not child-friendly. And I believe that there are countless other ways to explain it, therefore I am all ears if you have different views on this.*
 
@@ -34,7 +36,7 @@ So that was a behemoth of raw and maybe not really useful but doesn't-hurt-to-kn
 
 ### 04.2. Conversion between Number Systems
 
-This section will be much shorter :) However there is no simple way to display every number systems in Minecraft so there will still be very little Minecraft here but it is still important to learn!
+This section will be much shorter :) However there is no simple way to display every number systems in Minecraft so there will still be very little or no Minecraft here but it is still important to learn!
 
 In this section because we deal with different number systems and they share the same numerals, we will add a subscript to every number, signaling the number system it is written in. For instance: 123<sub>10</sub>, 10101<sub>2</sub>, 357<sub>8</sub>, ABCD<sub>16</sub>...
 
@@ -87,3 +89,5 @@ So there is actually no direct way to convert decimal straight to octal or hexad
 #### 04.2.3. Binary to Octal and to Hexadecimal (and the other way around)
 
 We have 2<sup>3</sup> = 8 and 2<sup>4</sup> = 16, so one octal digit is exactly 3 bits and one hexadecimal digit is exactly 4 bits (**bits** = **bi**nary uni**ts**).
+
+So to convert binary to octal, group the 
